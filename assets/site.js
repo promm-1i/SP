@@ -5,9 +5,28 @@
   if ('IntersectionObserver' in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -12% 0px' });
+    }, { rootMargin: '0px' });
     els.forEach(function (el) { io.observe(el); });
   } else { els.forEach(function (el) { el.classList.add('is-in'); }); }
+
+  // 버튼·메뉴 글자 굴림 (Axion 호버 실측: 글자가 위로 넘어가며 같은 글자가 올라온다, 화살표는 -45°)
+  document.querySelectorAll('.btn').forEach(function (b) {
+    var ar = b.querySelector('.ar');
+    if (ar && !ar.querySelector('i')) ar.innerHTML = ar.textContent.trim() === '→'
+      ? '<i class="go"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M1 7h11M7.5 2.5 12 7l-4.5 4.5"/></svg></i>'
+      : '<i>' + ar.innerHTML + '</i>';
+    var txt = [].filter.call(b.childNodes, function (n) { return n.nodeType === 3 && n.textContent.trim(); });
+    if (txt.length !== 1) return;
+    var t = txt[0].textContent.trim(), lb = document.createElement('span');
+    lb.className = 'lb'; lb.innerHTML = '<span></span><span aria-hidden="true"></span>';
+    lb.children[0].textContent = t; lb.children[1].textContent = t;
+    b.replaceChild(lb, txt[0]);
+  });
+  document.querySelectorAll('.hdr nav .item > a').forEach(function (a) {
+    if (a.children.length) return;
+    var t = a.textContent; a.innerHTML = '<span class="lb"><span></span><span aria-hidden="true"></span></span>';
+    a.querySelectorAll('.lb > span').forEach(function (s) { s.textContent = t; });
+  });
 
   // mobile nav
   var btn = document.querySelector('.hdr .menu');
@@ -133,19 +152,18 @@
     spin.addEventListener('mouseenter', stopAuto);
   }
 
-  // home: horizontal scroller (arrows / wheel / drag)
-  var scr = document.querySelector('.scroller');
-  if (scr) {
-    var stepW = function () { var c = scr.firstElementChild; return c ? c.getBoundingClientRect().width + 24 : 400; };
-    document.querySelectorAll('[data-scr]').forEach(function (b) { b.addEventListener('click', function () { scr.scrollBy({ left: stepW() * +b.dataset.scr, behavior: 'smooth' }); }); });
-    scr.addEventListener('wheel', function (e) {
-      var canL = scr.scrollLeft > 0, canR = scr.scrollLeft < scr.scrollWidth - scr.clientWidth - 1;
-      if ((e.deltaY > 0 && canR) || (e.deltaY < 0 && canL)) { e.preventDefault(); scr.scrollLeft += e.deltaY; }
-    }, { passive: false });
-    var sx = 0, sl = 0, sd = false;
-    scr.addEventListener('mousedown', function (e) { sd = true; sx = e.clientX; sl = scr.scrollLeft; scr.classList.add('drag'); e.preventDefault(); });
-    window.addEventListener('mousemove', function (e) { if (sd) scr.scrollLeft = sl - (e.clientX - sx); });
-    window.addEventListener('mouseup', function () { if (sd) { sd = false; scr.classList.remove('drag'); } });
+  // home: 흐르는 띠 — 카드를 복제해 오른쪽으로 계속 흐른다 (Axion Ticker 실측 약 35px/s)
+  var tk = document.querySelector('.ticker .track');
+  if (tk && !matchMedia('(prefers-reduced-motion:reduce)').matches) {
+    var orig = [].slice.call(tk.children), setW = 0;
+    var fill = function () {
+      setW = tk.scrollWidth / (tk.children.length / orig.length);
+      while (tk.scrollWidth < setW + tk.parentElement.clientWidth * 2) orig.forEach(function (c) { var d = c.cloneNode(true); d.setAttribute('aria-hidden', 'true'); tk.appendChild(d); });
+    };
+    fill(); window.addEventListener('resize', fill);
+    var x = 0, last = 0;
+    var step = function (t) { if (last) { x += (t - last) * 0.035; if (x >= 0) x -= setW + 8; } else { x = -(setW + 8); } last = t; tk.style.transform = 'translateX(' + x + 'px)'; requestAnimationFrame(step); };
+    requestAnimationFrame(step);
   }
 
   // home: photo carousel

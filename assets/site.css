@@ -6,6 +6,10 @@
   --sans:"SUIT Variable","SUIT","Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --mono:"Geist Mono","SUIT Variable","SUIT","Pretendard",ui-monospace,monospace;
   --ease:cubic-bezier(.12,.23,.5,1);
+  /* 레퍼런스(Axion·Framer) 스프링을 실측해 옮긴 곡선 */
+  --sp-reveal:linear(0,0.0462,0.1489,0.2716,0.3943,0.5068,0.6047,0.6872,0.7549,0.8096,0.8532,0.8874,0.9141,0.9348,0.9507,0.9628,0.9721,0.9791,0.9843,0.9883,0.9913,0.9935,0.9952,0.9965,0.9974,0.9981,0.9986,0.999,0.9992,0.9994,1);
+  --sp-hero:linear(0,0.0218,0.0772,0.154,0.2427,0.3361,0.4289,0.5174,0.5994,0.6734,0.7388,0.7954,0.8435,0.8837,0.9167,0.9433,0.9642,0.9804,0.9926,1.0014,1.0076,1.0116,1.0139,1.015,1.0151,1.0146,1.0136,1.0124,1.011,1.0096,1);
+  --sp-hover:linear(0,0.0722,0.2342,0.4248,0.6063,0.7589,0.8753,0.9563,1.0071,1.0344,1.045,1.045,1.0391,1.0306,1.0219,1.0142,1.0081,1.0036,1.0006,0.9989,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -41,9 +45,17 @@ p.lead{font-size:20px;line-height:1.55;color:var(--muted)}
 .shead.center .eyebrow{justify-content:center}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;gap:16px;height:46px;padding:0 5px 0 16px;background:var(--navy);color:#F5F5F5;border:1px solid var(--navy);font-family:var(--mono);font-size:14px;font-weight:400;letter-spacing:0;text-transform:uppercase;white-space:nowrap;transition:transform .3s var(--ease),background .3s}
+.btn{display:inline-flex;align-items:center;gap:16px;height:46px;padding:0 5px 0 16px;background:var(--navy);color:#F5F5F5;border:1px solid var(--navy);font-family:var(--mono);font-size:14px;font-weight:400;letter-spacing:0;text-transform:uppercase;white-space:nowrap;transition:background .2s ease-out,border-color .2s ease-out}
 .btn .ar{width:34px;height:34px;display:grid;place-items:center;background:#fff;color:var(--navy);font-family:var(--sans);font-size:14px}
-.btn:hover{transform:translateY(-2px)}
+.btn:hover{background:var(--blue);border-color:var(--blue)}
+.btn.light:hover{background:#fff;border-color:#fff}.btn.ghost:hover{background:transparent;border-color:var(--w20)}.btn.blue:hover{background:var(--blue)}
+.btn .lb{display:block;height:1.25em;line-height:1.25em;overflow:hidden}
+.btn .lb>span{display:block;transition:transform .35s var(--sp-hover)}
+.btn .lb>span+span{margin-top:.75em}
+.btn:hover .lb>span{transform:translateY(-2em)}
+.btn .ar i{display:block;font-style:normal;line-height:1;transition:transform .35s var(--sp-hover)}
+.btn .ar i svg{display:block}
+.btn:hover .ar i.go{transform:rotate(-45deg)}
 .btn.light{background:#fff;color:var(--navy);border-color:#fff}
 .btn.light .ar{background:var(--navy);color:#fff}
 .btn.ghost{background:transparent;color:#fff;border-color:var(--w20)}
@@ -60,7 +72,10 @@ p.lead{font-size:20px;line-height:1.55;color:var(--muted)}
 .hdr nav{display:flex;gap:40px;height:86px}
 .hdr nav .item{position:relative;display:flex;align-items:center}
 .hdr nav .item>a{font-size:16px;font-weight:400;letter-spacing:0;color:var(--navy);padding:8px 0;border-bottom:2px solid transparent;transition:border-color .3s,color .3s}
-.hdr nav .item:hover>a,.hdr nav .item>a.on{color:var(--blue);border-bottom-color:var(--blue)}
+.hdr nav .item>a.on{color:var(--blue);border-bottom-color:var(--blue)}
+.hdr nav .item>a .lb{display:block;height:1.5em;line-height:1.5em;overflow:hidden}
+.hdr nav .item>a .lb>span{display:block;transition:transform .35s var(--sp-hover)}
+.hdr nav .item:hover>a .lb>span{transform:translateY(-100%)}
 .hdr .band{position:absolute;left:0;right:0;top:100%;height:60px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .25s}
 .hdr:has(nav .item:hover) .band{opacity:1}
 .hdr nav .sub{position:absolute;top:100%;left:50%;transform:translate(-50%,6px);height:60px;display:flex;align-items:center;gap:36px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:2}
@@ -186,8 +201,8 @@ body.nav-open .mnav{opacity:1;visibility:visible;pointer-events:auto;transform:n
 .scroller::-webkit-scrollbar{display:none}
 .ucard{position:relative;height:300px;background:var(--navy);scroll-snap-align:start;overflow:hidden}
 .ucard img{width:100%;height:100%;object-fit:cover}
-.ucard::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(1,16,28,0) 30%,rgba(1,16,28,.85))}
-.ucard .b{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;color:#fff}
+.ucard::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,16,.82) 0%,rgba(10,14,16,.55) 100%)}
+.ucard .b{position:absolute;inset:0;padding:0 80px;display:flex;flex-direction:column;justify-content:center;z-index:2;color:#fff}
 .ucard .b p{font-size:20px;line-height:28px}
 .ucard .b span{display:block;margin-top:12px;font-size:16px;color:var(--w70)}
 
@@ -386,9 +401,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .notice .big{font-family:var(--mono);font-size:32px;letter-spacing:-.01em}
 
 /* reveal */
-.rv{opacity:0;transform:translateY(40px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(60px);transition:opacity 1.2s var(--sp-reveal),transform 1.2s var(--sp-reveal);transition-delay:var(--d,0s)}
+.hero .rv{transform:translateY(40px);transition-duration:1s;transition-timing-function:var(--sp-hero)}
 .rv.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.btn .lb>span,.btn .ar i,.hdr nav .item>a .lb>span{transition:none}
   .mnav,.hdr .menu span,.hdr .menu span::before,.hdr .menu span::after{transition:none}}
 
 /* responsive */
@@ -716,3 +732,9 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue)}
 .thumbs .tvid{display:grid;place-items:center;color:#fff;font-family:var(--mono);font-size:12px;line-height:1.2;text-align:center;background:linear-gradient(160deg,#0a2540,var(--navy))}
 
 @media (min-width:1024px) and (max-height:720px){.hero h1{font-size:50px}.hero .stat b{font-size:36px}.hero .stat{padding-bottom:10px;margin-bottom:10px}.hero .bot .l p{font-size:17px}}
+
+/* 흐르는 띠 (Axion Ticker 실측값) */
+.ticker{overflow:hidden;margin-right:-40px}
+.ticker .track{display:flex;gap:8px;width:max-content;will-change:transform}
+.ticker .ucard{flex:0 0 600px;width:600px;height:300px}
+@media (max-width:767px){.ticker{margin-right:-20px}.ticker .ucard{flex-basis:82vw;width:82vw;height:260px}.ucard .b{padding:0 24px}}
