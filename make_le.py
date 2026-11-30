@@ -23,7 +23,7 @@ REPL = [
     ('전기오토바이 · 전기충전기 · 전기배터리 · 소프트웨어 개발', '전기오토바이 제조 · 축전지 제조 · 운송장비 임대'),
     ('logo-sp-white.png', 'logo-le-white.png'),
     ('logo-sp.png', 'logo-le.png'),
-    ('spmobility.netlify.app', 'luxelectra.netlify.app'),   # og:image 절대경로
+    ('https://spmobility.co.kr/', 'https://luxelectra.netlify.app/'),   # og:image 절대경로
 ]
 
 # LE 는 깃 저장소(promm-1i/LE)라 .git 은 남기고 내용물만 비운다 — 통째로 지우면 원격 연결이 날아간다
@@ -52,6 +52,8 @@ for root, dirs, files in os.walk(DST):
         o = s
         for a, b in REPL:
             s = s.replace(a, b)
+        # 구글 애널리틱스는 SP 전용 측정 ID 라 LE 에는 넣지 않는다
+        s = re.sub(r'<script async src="https://www\.googletagmanager\.com/gtag/js\?id=G-[A-Z0-9]+"></script>\n<script>window\.dataLayer.*?</script>\n', '', s)
         if s != o:
             open(p, 'w', encoding='utf-8', newline='\n').write(s)
 
