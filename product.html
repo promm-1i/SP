@@ -46,7 +46,7 @@
 <!-- 상품 상단: 갤러리 + 구매 패널 -->
 <main class="shop" id="price">
   <div class="gallery rv">
-    <div class="gmain" data-video="./assets/video/product-360.mp4">
+    <div class="gmain">
           <img class="on" src="./assets/img/gal-01.jpg" alt="캄페온 정면 (점등)" data-cap="정면 (점등)">
           <img data-src="./assets/img/gal-02.jpg" alt="캄페온 전측면 (좌)" data-cap="전측면 (좌)">
           <img data-src="./assets/img/gal-03.jpg" alt="캄페온 좌측면" data-cap="좌측면">
@@ -136,7 +136,7 @@
     <div class="buyers"><div><span>일반</span><b>상담 문의</b></div><div><span>배달종사자</span><b>상담 문의</b></div><div><span>법인 · 대량 구매</span><b>별도 견적</b></div></div>
 
     <div class="opts">
-      <div class="opt"><label for="p-color">색상</label><select id="p-color"><option>화이트</option><option>다크 그레이</option><option>무광 블랙</option></select></div>
+      <div class="opt"><label for="p-color">색상</label><select id="p-color"><option>화이트</option><option selected>다크 그레이</option><option>무광 블랙</option></select></div>
       <div class="opt"><label for="p-qty">수량</label><div class="qty"><button type="button" data-d="-1" aria-label="수량 줄이기">−</button><input id="p-qty" type="number" value="1" min="1" max="99"><button type="button" data-d="1" aria-label="수량 늘리기">+</button></div></div>
     </div>
 
@@ -175,12 +175,12 @@
   </div>
   <div class="colors rv">
     <div class="cview">
-      <img class="cs" src="./assets/img/colors/campeon-white-side.jpg" alt="캄페온 화이트 측면">
-      <img class="cf" src="./assets/img/colors/campeon-white-front.jpg" alt="캄페온 화이트 정면">
+      <img class="cs" src="./assets/img/colors/campeon-grey-side.jpg" alt="캄페온 다크 그레이 측면">
+      <img class="cf" src="./assets/img/colors/campeon-grey-front.jpg" alt="캄페온 다크 그레이 정면">
     </div>
     <div class="cpick" role="tablist" aria-label="색상 선택">
-      <button type="button" class="on" data-c="white"><i style="--sw:#f4f4f4"></i><span>화이트</span></button>
-      <button type="button" data-c="grey"><i style="--sw:#9a9ea4"></i><span>다크 그레이</span></button>
+      <button type="button" data-c="white"><i style="--sw:#f4f4f4"></i><span>화이트</span></button>
+      <button type="button" class="on" data-c="grey"><i style="--sw:#5b6066"></i><span>다크 그레이</span></button>
       <button type="button" data-c="black"><i style="--sw:#1c1e21"></i><span>무광 블랙</span></button>
     </div>
   </div>
